@@ -18,6 +18,26 @@
 - **Admin console** (for officials listed in the Firestore `admins` collection): reports table, users list, duplicate merging, activity log, database viewer.
 - **Installable (PWA)**: add to the home screen on Android or iPhone; no Play Store app needed.
 
+## Install on your phone
+
+No Play Store or App Store needed. BangaloreFix installs straight from the website.
+
+**Android (Chrome):**
+1. Open **https://bangalorefix.web.app** in Chrome.
+2. Tap the **⋮** menu (top right).
+3. Tap **Add to Home screen** (or **Install app**), then **Install**.
+4. The BangaloreFix icon appears on your home screen. Tap it to open it like an app.
+
+**iPhone (Safari):**
+1. Open **https://bangalorefix.web.app** in Safari.
+2. Tap the **Share** button (square with an arrow, at the bottom).
+3. Scroll down and tap **Add to Home Screen**, then **Add**.
+4. The BangaloreFix icon appears on your home screen.
+
+**Laptop (Chrome or Edge):** open the site and click the **install icon** at the right end of the address bar.
+
+To remove it, long-press the icon and choose **Uninstall** (Android) or **Remove App** (iPhone).
+
 ## Tech stack
 
 | Part | Used |

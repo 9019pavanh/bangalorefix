@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BangaloreFix · 20-second ad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Noto+Sans+Kannada:wght@500;700;800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#000;font-family:Inter,'Noto Sans Kannada',Arial,sans-serif}
+.stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;margin:0 auto;overflow:hidden;background:#111;container-type:inline-size}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4.4cqw;padding:10cqw;box-sizing:border-box;opacity:0;transition:opacity .45s}
+.sc.show{opacity:1}
+.sc[lang=kn]{font-family:'Noto Sans Kannada',sans-serif}
+.dark{background:#141414}.green{background:#00463c}
+.h{font-size:10.7cqw;line-height:1.1;font-weight:800;color:#fff}.h.sm{font-size:9.3cqw}
+.sc[lang=kn] .h{font-size:9cqw;line-height:1.3}.sc[lang=kn] .h.sm{font-size:8cqw}
+.p{font-size:4.5cqw;line-height:1.4;color:#d7ece6}.dark .p{color:#c9c9c9}
+.k{font-size:3.4cqw;font-weight:700;letter-spacing:.3cqw;color:#8fd4c1}
+.sc svg{width:auto!important;height:auto!important;max-width:30cqw;position:static!important}
+.sts{display:flex;flex-direction:column;gap:2.6cqw}.st{display:flex;align-items:center;gap:2.6cqw;font-size:4.5cqw;font-weight:700;color:#bcd7cf}
+.st span{width:3.3cqw;height:3.3cqw;border-radius:50%;background:currentColor}.st.on{color:#fff}
+.end{background:#fff;align-items:center;text-align:center;gap:3.2cqw;padding:9cqw}
+.logo{display:flex;align-items:center;gap:2cqw;font-size:6.3cqw;font-weight:800;color:#00463c}.logo svg{max-width:9cqw}
+.tag{font-size:5.6cqw;line-height:1.3;font-weight:800;color:#111}.end img{width:42cqw;height:42cqw}
+.url{font-size:4.8cqw;font-weight:800;color:#111}.foot{font-size:3.3cqw;color:#3d3d3d}.disc{font-size:2.5cqw;color:#5a5a5a}
+.bar{position:absolute;left:0;bottom:0;height:1.1cqw;background:#8fd4c1;width:0}
+.ctl{position:absolute;top:3cqw;right:3cqw;display:flex;gap:2cqw;z-index:5}
+.ctl button{font:700 3.3cqw Inter,'Noto Sans Kannada',sans-serif;padding:1.6cqw 3cqw;border-radius:99px;border:1px solid #00463c;background:rgba(255,255,255,.92);color:#00463c;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#00463c;color:#fff;outline:2px solid #fff}
+</style></head><body>
+<div class="stage" id="stage">
+<div class="ctl"><button id="bEn" aria-pressed="true">English</button><button id="bKn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button><button id="bSnd" aria-pressed="false">🔇 Sound</button></div>
+<div id="en"><div class="sc dark"><div class="h">Pothole on your street?</div><div class="p">Garbage piling up? Streetlight gone dark?</div></div>
+<div class="sc green"><div class="k">STEP 1 OF 3</div><svg aria-hidden="true" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div class="h">Snap a photo.</div><div class="p">Right from your phone browser.</div></div>
+<div class="sc green"><div class="k">STEP 2 OF 3</div><svg aria-hidden="true" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg><div class="h">Pin the spot.</div><div class="p">Live location plus a nearby landmark.</div></div>
+<div class="sc green"><div class="k">STEP 3 OF 3</div><div class="sts"><div class="st"><span></span>Reported</div><div class="st"><span></span>Acknowledged</div><div class="st"><span></span>In progress</div><div class="st on"><span></span>Fixed</div></div><div class="h sm">Track it till it&rsquo;s fixed.</div><div class="p">Upvote what your neighbours reported.</div></div>
+<div class="sc end"><div class="logo"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00463c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg><span>BangaloreFix</span></div><div class="tag">Namma Bengaluru,<br>fixed together.</div>
+<img src="/qr.png" alt="QR code that opens bangalorefix.web.app" width="230" height="230"><div class="url">bangalorefix.web.app</div><div class="foot">Free · English and ಕನ್ನಡ · No app needed · Sign in with Google</div><div class="disc">Independent student project, not an official government service.</div></div></div><div id="kn" hidden><div class="sc dark" lang="kn"><div class="h">ನಿಮ್ಮ ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ ಇದೆಯಾ?</div><div class="p">ಕಸ ರಾಶಿ ಬಿದ್ದಿದೆಯಾ? ಬೀದಿ ದೀಪ ಆರಿದೆಯಾ?</div></div>
+<div class="sc green" lang="kn"><div class="k">ಹಂತ 1 / 3</div><svg aria-hidden="true" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><div class="h">ಫೋಟೋ ತೆಗೆಯಿರಿ.</div><div class="p">ನಿಮ್ಮ ಫೋನ್ ಬ್ರೌಸರ್‌ನಿಂದಲೇ.</div></div>
+<div class="sc green" lang="kn"><div class="k">ಹಂತ 2 / 3</div><svg aria-hidden="true" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg><div class="h">ಸ್ಥಳ ಗುರುತಿಸಿ.</div><div class="p">ಲೈವ್ ಲೊಕೇಶನ್ ಮತ್ತು ಹತ್ತಿರದ ಹೆಗ್ಗುರುತು.</div></div>
+<div class="sc green" lang="kn"><div class="k">ಹಂತ 3 / 3</div><div class="sts"><div class="st"><span></span>ವರದಿಯಾಗಿದೆ</div><div class="st"><span></span>ಸ್ವೀಕರಿಸಲಾಗಿದೆ</div><div class="st"><span></span>ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ</div><div class="st on"><span></span>ಸರಿಪಡಿಸಲಾಗಿದೆ</div></div><div class="h sm">ಸರಿಯಾಗುವವರೆಗೂ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.</div><div class="p">ನೆರೆಹೊರೆಯವರ ವರದಿಗಳಿಗೆ ಬೆಂಬಲ ನೀಡಿ.</div></div>
+<div class="sc end" lang="kn"><div class="logo"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00463c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg><span>BangaloreFix</span></div><div class="tag">ನಮ್ಮ ಬೆಂಗಳೂರು,<br>ಒಟ್ಟಾಗಿ ಸರಿಪಡಿಸೋಣ.</div>
+<img src="/qr.png" alt="QR code that opens bangalorefix.web.app" width="230" height="230"><div class="url">bangalorefix.web.app</div><div class="foot">ಉಚಿತ · ಕನ್ನಡ ಮತ್ತು English · ಆ್ಯಪ್ ಬೇಕಿಲ್ಲ · ಗೂಗಲ್ ಖಾತೆಯಿಂದ ಲಾಗಿನ್</div><div class="disc">ಸ್ವತಂತ್ರ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ, ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ.</div></div></div>
+<div class="bar" id="bar"></div>
+</div>
+<script>
+const SAY={"en": ["Pothole on your street? Garbage piling up? Streetlight gone dark?", "Step one. Snap a photo, right from your phone browser.", "Step two. Pin the spot with your live location.", "Step three. Track it till it's fixed.", "Bangalore Fix. Namma Bengaluru, fixed together. Scan the QR code to report."], "kn": ["ನಿಮ್ಮ ರಸ್ತೆಯಲ್ಲಿ ಗುಂಡಿ ಇದೆಯಾ? ಕಸ ರಾಶಿ ಬಿದ್ದಿದೆಯಾ? ಬೀದಿ ದೀಪ ಆರಿದೆಯಾ?", "ಹಂತ ಒಂದು. ನಿಮ್ಮ ಫೋನ್‌ನಿಂದಲೇ ಫೋಟೋ ತೆಗೆಯಿರಿ.", "ಹಂತ ಎರಡು. ನಿಮ್ಮ ಸ್ಥಳ ಗುರುತಿಸಿ.", "ಹಂತ ಮೂರು. ಸರಿಯಾಗುವವರೆಗೂ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.", "ಬೆಂಗಳೂರು ಫಿಕ್ಸ್. ನಮ್ಮ ಬೆಂಗಳೂರು, ಒಟ್ಟಾಗಿ ಸರಿಪಡಿಸೋಣ. ವರದಿ ಮಾಡಲು ಕ್ಯೂಆರ್ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ."]};
+let lang=new URLSearchParams(location.search).get("lang")==="kn"?"kn":"en",snd=false,i=-1,t0=0,timer;
+const $=id=>document.getElementById(id);
+function speak(){if(!snd||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SAY[lang][i]);u.lang=lang==="kn"?"kn-IN":"en-IN";const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;else if(lang==="kn")return;speechSynthesis.speak(u)}
+function show(n){i=n;const sc=[...$(lang).children];sc.forEach((s,k)=>s.classList.toggle("show",k===n));speak()}
+function start(){clearInterval(timer);$("en").hidden=lang!=="en";$("kn").hidden=lang!=="kn";$("bEn").setAttribute("aria-pressed",lang==="en");$("bKn").setAttribute("aria-pressed",lang==="kn");
+ t0=performance.now();show(0);timer=setInterval(()=>{const t=(performance.now()-t0)/1000%20;$("bar").style.width=(t/20*100)+"%";const n=Math.min(4,Math.floor(t/4));if(n!==i)show(n)},50)}
+$("bEn").onclick=()=>{lang="en";start()};$("bKn").onclick=()=>{lang="kn";start()};
+$("bSnd").onclick=()=>{snd=!snd;$("bSnd").setAttribute("aria-pressed",snd);$("bSnd").textContent=(snd?"🔊":"🔇")+" Sound";if(snd)speak();else speechSynthesis?.cancel()};
+start();
+</script></body></html>

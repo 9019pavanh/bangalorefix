@@ -1,6 +1,6 @@
 /* Offline shell for the installed app. Pages load fresh when online and fall back to the cache when offline.
    Firebase traffic (other origins) is never cached here. */
-const CACHE = "bangalorefix-v1";
+const CACHE = "bangalorefix-v2";
 const SHELL = ["./", "index.html", "firebase-config.js", "firebase-shim.js", "google-login.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

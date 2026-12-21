@@ -172,6 +172,8 @@ body.auth .content{max-width:none;padding:0}
 @media(max-width:700px){.vid{grid-template-columns:1fr;justify-items:center}.vid>div:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){.tap,.scene{animation:none}.tap{opacity:.85}}
 /* admin */
+body.admmode #snav a:not([data-v=admin]):not([data-v=settings]),body.admmode #snav .sep:not([data-adm]),body.admmode #bnav a:not([data-v=admin]):not([data-v=settings]),body.admmode #bnav a.rp{display:none!important}
+body.admmode .bnav{grid-template-columns:repeat(2,1fr)!important}
 .adm-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .adm-k .stat b{font-size:28px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
@@ -424,7 +426,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <!-- ADMIN -->
 <section id="v-admin" hidden>
-<div class="hd"><h1>Admin console</h1><div class="sp"><button class="btn ghost sm" id="expCsv">Copy CSV</button><button class="btn ghost sm" id="expJson">Copy JSON</button></div></div>
+<div class="hd"><h1>Issues dashboard</h1><div class="sp"><button class="btn ghost sm" id="expCsv">Copy CSV</button><button class="btn ghost sm" id="expJson">Copy JSON</button></div></div>
 <div class="adm-k">
 <div class="stat"><b id="aTot">0</b><span>Total reports</span></div>
 <div class="stat"><b id="aNew">0</b><span>New, not acknowledged</span></div>
@@ -432,12 +434,16 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="stat"><b id="aToday">0</b><span>Reported today</span></div>
 <div class="stat"><b id="aRate">0%</b><span>Resolution rate</span></div>
 </div>
+<h2 style="font-size:20px;margin:4px 0 8px">Issues by status</h2>
+<div class="adm-k" id="aStatus"></div>
+<h2 style="font-size:20px;margin:4px 0 8px">Issues by type</h2>
+<div class="adm-k" id="aTypes"></div>
 <div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 style="font-size:20px">Problem hotspots: areas with the most issues</h2><div class="seg" id="hsMode" role="group" aria-label="Count"><button data-v="open" aria-pressed="true">Open now</button><button data-v="all" aria-pressed="false">All time</button></div></div>
 <p class="note" style="margin-top:0">Ranked by number of reports. Click an area to see its reports. The busiest block in each area is shown.</p>
 <div class="scroll"><table class="adm" style="min-width:760px"><thead><tr><th>#</th><th>Area</th><th style="width:34%">Issues</th><th>Overdue</th><th>Busiest block</th><th>Top problem</th></tr></thead><tbody id="hsBody"></tbody></table></div></div>
-<div class="tabs" role="tablist" id="aTabs"><button role="tab" data-t="reports" aria-selected="true">All reports</button><button role="tab" data-t="overdue" aria-selected="false">Overdue</button><button role="tab" data-t="dups" aria-selected="false">Duplicates <span class="badge" id="dupBadge" style="background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;font-size:12px" hidden></span></button><button role="tab" data-t="juris" aria-selected="false">Jurisdictions</button><button role="tab" data-t="users" aria-selected="false">Users</button><button role="tab" data-t="log" aria-selected="false">Activity log</button><button role="tab" data-t="db" aria-selected="false">Database</button></div>
+<div class="tabs" role="tablist" id="aTabs"><button role="tab" data-t="reports" aria-selected="true">All reports</button><button role="tab" data-t="overdue" aria-selected="false">Overdue</button><button role="tab" data-t="dups" aria-selected="false">Duplicates <span class="badge" id="dupBadge" style="background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;font-size:12px" hidden></span></button><button role="tab" data-t="juris" aria-selected="false">Jurisdictions</button><button role="tab" data-t="users" aria-selected="false" hidden>Users</button><button role="tab" data-t="log" aria-selected="false" hidden>Activity log</button><button role="tab" data-t="db" aria-selected="false" hidden>Database</button></div>
 <div id="aReports">
-<div class="bar"><input id="aq" type="search" placeholder="Search title, area, reporter, ID…" aria-label="Search reports"><select id="aSt" aria-label="Status"><option value="">All statuses</option></select><select id="aArea" aria-label="Area"><option value="">All areas</option></select><select id="aDiv" aria-label="Division"><option value="">All divisions</option></select><select id="aDept" aria-label="Department"><option value="">All departments</option></select><select id="aPri" aria-label="Priority"><option value="">All priorities</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></div>
+<div class="bar"><input id="aq" type="search" placeholder="Search issue, type, area, reporter, ID…" aria-label="Search reports"><select id="aCat" aria-label="Issue type"><option value="">All issue types</option></select><select id="aSt" aria-label="Status"><option value="">All statuses</option></select><select id="aArea" aria-label="Area"><option value="">All areas</option></select><select id="aDiv" aria-label="Division"><option value="">All divisions</option></select><select id="aDept" aria-label="Department"><option value="">All departments</option></select><select id="aPri" aria-label="Priority"><option value="">All priorities</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></div>
 <div class="bulk"><span class="note" id="aSel">0 selected</span><select id="bulkSt" aria-label="Bulk status"><option value="">Set status…</option></select><button class="btn soft sm" id="bulkApply">Apply to selected</button><button class="btn ghost sm" id="bulkDel">Delete selected</button></div>
 <div class="scroll"><table class="adm"><thead><tr><th><input type="checkbox" id="aAll" aria-label="Select all"></th><th>ID</th><th>Report</th><th>Area / block</th><th>Officer</th><th>Department</th><th>Priority</th><th>Status</th><th>Votes</th><th>Age / SLA</th><th>Actions</th></tr></thead><tbody id="aBody"></tbody></table></div>
 <p class="note">SLA: high priority 3 days, medium 7 days, low 14 days. Overdue rows are highlighted.</p>
@@ -481,7 +487,7 @@ const ST=[["reported","Reported","#8a8f98"],["ack","Acknowledged","#2f7ad1"],["p
 const SN=Object.fromEntries(ST.map(s=>[s[0],s[1]])),SC=Object.fromEntries(ST.map(s=>[s[0],s[2]]));
 const PRI={low:"Low",med:"Medium",high:"High"};
 const WARDS=["Koramangala","Indiranagar","Jayanagar","Whitefield","HSR Layout","BTM Layout","Malleshwaram","Rajajinagar","Hebbal","Yelahanka","Electronic City","Basavanagudi"];
-const NAV=[["home","Home"],["feed","Issues list"],["report","Report new issue"],["mine","My reports"],["map","Area map"],["alerts","Alerts"],"Community",["leaders","Leaderboard"],["depts","Departments"],["insights","Insights"],"App",["settings","Settings"],["about","Problem & solution"],["help","Help & FAQ"],"Backend",["admin","Admin console"]];
+const NAV=[["home","Home"],["feed","Issues list"],["report","Report new issue"],["mine","My reports"],["map","Area map"],["alerts","Alerts"],"Community",["leaders","Leaderboard"],["depts","Departments"],["insights","Insights"],"App",["settings","Settings"],["about","Problem & solution"],["help","Help & FAQ"],"Backend",["admin","Issues dashboard"]];
 IC.admin='<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>';
 const SKINS=[["green","Civic green","#00463c"],["ocean","Ocean","#0b4f8a"],["sunset","Sunset","#b2361d"],["royal","Royal","#3b2a8f"],["teal","Lagoon","#006d77"],["graphite","Graphite","#1f2328"]];
 const $=i=>document.getElementById(i);
@@ -500,7 +506,7 @@ function applySet(){const r=document.documentElement;r.dataset.skin=S.skin;r.sty
 /* static chrome */
 $("snav").innerHTML=NAV.map(n=>Array.isArray(n)?`<a class="nv" href="#${n[0]}" data-v="${n[0]}">${ico(n[0])}<span>${n[1]}</span>${n[0]==="alerts"?'<span class="badge" id="badge" hidden></span>':""}</a>`:`<div class="sep" ${n==="Backend"?'data-adm="1"':""}>${n}</div>`).join("");
 document.querySelector('#snav a[data-v=admin]').dataset.adm="1";
-$("bnav").innerHTML=[["home","Home"],["feed","Issues"],["report","Report"],["alerts","Alerts"],["mine","Me"]].map(([k,n])=>`<a href="#${k}" data-v="${k}" class="${k==="report"?"rp":""}"><span class="ic">${ico(k)}</span>${n}</a>`).join("");
+$("bnav").innerHTML=[["home","Home"],["feed","Issues"],["report","Report"],["alerts","Alerts"],["mine","Me"],["admin","Dashboard"],["settings","Settings"]].map(([k,n])=>`<a href="#${k}" data-v="${k}" class="${k==="report"?"rp":""}"><span class="ic">${ico(k)}</span>${n}</a>`).join("");
 $("quick").innerHTML=[["report","Report pothole","pothole","pothole"],["report","Garbage pile-up","trash","trash"],["report","Dark streetlight","light","light"],["report","Water leak","water","water"],["map","Area map","map"],["mine","My reports","mine"],["leaders","Leaderboard","leaders"],["help","Help & FAQ","help"]].map(([h,t,i,c])=>`<a class="qa" href="#${h}" ${c?`data-cat="${c}"`:""}><span class="ic">${ico(i)}</span>${t}</a>`).join("");
 $("fCat").innerHTML+=CATS.map(c=>`<option>${esc(c[0])}</option>`).join("");
 $("stChips").innerHTML=`<button class="chip" data-s="" aria-pressed="true">All</button>`+ST.map(s=>`<button class="chip" data-s="${s[0]}" aria-pressed="false">${s[1]}</button>`).join("");
@@ -809,13 +815,15 @@ const FIELDS=[["id","string","Unique report ID"],["title","string","Short proble
 $("schemaRows").innerHTML=FIELDS.map(f=>`<tr><td><code>${f[0]}</code></td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join("");
 function setStatus(c,st){c.hist=c.hist||{};const ni=ST.findIndex(s=>s[0]===st);ST.forEach(([k],n)=>{if(n>ni)delete c.hist[k];else if(n>0&&!c.hist[k])c.hist[k]=Date.now()});c.status=st;return c}
 function adminRows(){
- const q=$("aq").value.trim().toLowerCase(),st=$("aSt").value,ar=$("aArea").value,dv=$("aDiv").value,dp=$("aDept").value,pr=$("aPri").value;
- return issues.filter(i=>(aTab!=="overdue"||isOd(i))&&(!st||i.status===st)&&(!ar||(i.ward||"Other")===ar)&&(!dv||(i.div||"")===dv)&&(!dp||DEPT[i.cat]===dp)&&(!pr||i.pri===pr)&&(!q||[i.id,i.title,i.loc,i.ward,i.name].join(" ").toLowerCase().includes(q))).sort((a,b)=>(isOd(b)-isOd(a))||b.created-a.created);
+ const q=$("aq").value.trim().toLowerCase(),ct=$("aCat").value,st=$("aSt").value,ar=$("aArea").value,dv=$("aDiv").value,dp=$("aDept").value,pr=$("aPri").value;
+ return issues.filter(i=>(aTab!=="overdue"||isOd(i))&&(!st||i.status===st)&&(!ct||i.cat===ct)&&(!ar||(i.ward||"Other")===ar)&&(!dv||(i.div||"")===dv)&&(!dp||DEPT[i.cat]===dp)&&(!pr||i.pri===pr)&&(!q||[i.id,i.title,i.loc,i.ward,i.name,i.cat,DEPT[i.cat]].join(" ").toLowerCase().includes(q))).sort((a,b)=>(isOd(b)-isOd(a))||b.created-a.created);
 }
 function renderAdmin(){
  const tot=issues.length,res=issues.filter(i=>i.status==="resolved").length,t0=new Date();t0.setHours(0,0,0,0);
  $("aTot").textContent=tot;$("aNew").textContent=issues.filter(i=>i.status==="reported").length;$("aOd").textContent=issues.filter(isOd).length;
  $("aToday").textContent=issues.filter(i=>i.created>=t0.getTime()).length;$("aRate").textContent=tot?Math.round(res/tot*100)+"%":"0%";
+ $("aStatus").innerHTML=ST.map(s=>`<button class="stat" data-st="${s[0]}" style="border-left:6px solid ${s[2]};cursor:pointer;text-align:left;font:inherit" title="Show these in the list below"><b>${issues.filter(i=>(i.status||"reported")===s[0]).length}</b><span>${s[1]}</span></button>`).join("");
+ $("aTypes").innerHTML=CATS.map(c=>{const all=issues.filter(i=>i.cat===c[0]),open=all.filter(i=>i.status!=="resolved").length;return `<button class="stat" data-cat="${esc(c[0])}" style="cursor:pointer;text-align:left;font:inherit;${$("aCat").value===c[0]?"outline:3px solid var(--p)":""}" title="Show these in the list below"><b>${all.length}</b><span>${esc(c[0])}<br><small>${open} open · ${all.length-open} resolved</small></span></button>`}).join("");
  [...aSel].forEach(id=>{if(!issues.some(i=>i.id===id))aSel.delete(id)});
  const rows=adminRows();
  $("aBody").innerHTML=rows.length?rows.map(i=>`<tr class="${isOd(i)?"od":""}" data-id="${esc(i.id)}"><td><input type="checkbox" class="aChk" ${aSel.has(i.id)?"checked":""} aria-label="Select ${esc(i.title)}"></td><td><code>${esc(i.id.slice(-6))}</code></td><td><b>${esc(i.title)}</b><div class="note">${esc(i.loc)} · ${esc(who(i))}</div></td><td>${esc(i.ward||"–")}<div class="note">${esc(i.div||"")}</div></td><td>${esc(offLabel(i))}</td><td>${esc(DEPT[i.cat]||"General")}</td><td><span class="tag ${i.pri==="high"?"high":""}">${PRI[i.pri]||"Medium"}</span></td><td><select class="aStSel" aria-label="Status">${ST.map(s=>`<option value="${s[0]}" ${s[0]===i.status?"selected":""}>${s[1]}</option>`).join("")}</select></td><td>${(i.votes||[]).length}</td><td>${ageD(i)}d / ${SLA[i.pri||"med"]}d ${isOd(i)?'<div class="od-b">OVERDUE</div>':""}</td><td style="white-space:nowrap"><button data-a="open">Open</button> <button data-a="notify">Notify officer</button> <button data-a="reply">Reply</button> <button data-a="del">Delete</button></td></tr>`).join(""):`<tr><td colspan="11">${emptyBox(tot?"No reports match these filters.":"No reports in the database yet.")}</td></tr>`;
@@ -880,7 +888,10 @@ $("jBody").addEventListener("click",e=>{const tr=e.target.closest("tr[data-k]");
 function showDoc(){const i=issues.find(x=>x.id===$("dbPick").value);if(!i){$("dbJson").textContent="No documents yet.";return}const c=clone(i);if(c.photo)c.photo=c.photo.slice(0,48)+"… ("+Math.round(c.photo.length/1024)+" KB)";$("dbJson").textContent=JSON.stringify(c,null,2)}
 $("dbPick").addEventListener("change",showDoc);
 $("aArea").addEventListener("change",()=>fillDiv($("aDiv"),$("aArea").value,true));
-["aq","aSt","aArea","aDiv","aDept","aPri"].forEach(id=>$(id).addEventListener("input",renderAdmin));
+["aq","aCat","aSt","aArea","aDiv","aDept","aPri"].forEach(id=>$(id).addEventListener("input",renderAdmin));
+$("aCat").innerHTML+=CATS.map(c=>`<option value="${esc(c[0])}">${esc(c[0])}</option>`).join("");
+$("aStatus").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;$("aSt").value=$("aSt").value===b.dataset.st?"":b.dataset.st;renderAdmin();$("aq").scrollIntoView({behavior:"smooth",block:"center"})});
+$("aTypes").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;$("aCat").value=$("aCat").value===b.dataset.cat?"":b.dataset.cat;renderAdmin();$("aq").scrollIntoView({behavior:"smooth",block:"center"})});;
 $("aTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;aTab=b.dataset.t;[...$("aTabs").children].forEach(x=>x.setAttribute("aria-selected",x===b));$("aReports").hidden=!["reports","overdue"].includes(aTab);$("aLog").hidden=aTab!=="log";$("aUsers").hidden=aTab!=="users";$("aJuris").hidden=aTab!=="juris";$("aDups").hidden=aTab!=="dups";$("aDb").hidden=aTab!=="db";renderAdmin()});
 $("aBody").addEventListener("change",e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;const id=tr.dataset.id;
  if(e.target.classList.contains("aChk")){e.target.checked?aSel.add(id):aSel.delete(id);$("aSel").textContent=aSel.size+" selected";return}
@@ -923,7 +934,7 @@ $("langSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 
 /* routing */
 const VIEWS=["home","feed","issue","report","mine","map","alerts","leaders","depts","insights","settings","about","help","admin","login"];
-function route(){let h=location.hash.slice(1)||"home",id="";if(h.startsWith("issue-")){id=h.slice(6);h="issue"}if(!VIEWS.includes(h))h="home";if(!S.role)h="login";else if(h==="login")h=S.role==="admin"?"admin":"home";if(h==="admin"&&!isAdmin){toast("Admin console: sign in as admin first");h="home"}view=h;document.body.classList.toggle("auth",h==="login");
+function route(){let h=location.hash.slice(1)||"home",id="";if(h.startsWith("issue-")){id=h.slice(6);h="issue"}if(!VIEWS.includes(h))h="home";if(!S.role)h="login";else if(h==="login")h=S.role==="admin"?"admin":"home";if(h==="admin"&&!isAdmin){toast("Admin console: sign in as admin first");h="home"}if(isAdmin&&!["admin","issue","settings"].includes(h))h="admin";view=h;document.body.classList.toggle("auth",h==="login");
  VIEWS.forEach(k=>$("v-"+k).hidden=k!==h);
  document.querySelectorAll("#snav a,#bnav a").forEach(a=>a.dataset.v===(h==="issue"?"feed":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(h==="issue")renderIssue(id);if(h==="feed")renderFeed();
@@ -936,7 +947,7 @@ applySet();issues=ls.get("cf-issues",[]);renderAll();route();setLang(LANG);
 $("mode").textContent="Connecting to the shared database…";
 const off=()=>{$("mode").textContent="Offline mode: reports are saved on this device only."};
 const timer=setTimeout(()=>{if(!db)off()},10000);
-function showAdm(){isAdmin=canAdmin&&S.role==="admin";document.querySelectorAll("[data-adm]").forEach(e=>e.hidden=!isAdmin);
+function showAdm(){isAdmin=canAdmin&&S.role==="admin";document.querySelectorAll("[data-adm]").forEach(e=>e.hidden=!isAdmin);document.body.classList.toggle("admmode",isAdmin);if(isAdmin&&view!=="admin"&&view!=="issue"&&view!=="settings"&&view!=="login")route();
  $("whoName").textContent=S.role==="admin"?(acctName||"Admin"):(S.name||"Citizen");$("whoAv").textContent=initials(S.role==="admin"?(acctName||"Admin"):(S.name||"C"));$("whoRole").textContent=S.role==="admin"?"Admin":"Citizen"+(S.area?" · "+S.area:"");
  $("sAcct").textContent=S.role?"Signed in as "+(S.role==="admin"?(acctName||"Admin")+" (Admin)":(S.name||"Citizen")+" (Citizen)"):"";
  $("adAv").textContent=initials(acctName||"?");$("adName").textContent=acctName||(canAdmin?"This device":"claude.ai account");

@@ -180,7 +180,8 @@ body.auth .content{max-width:none;padding:0}
 @media(max-width:700px){.vid{grid-template-columns:1fr;justify-items:center}.vid>div:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){.tap,.scene{animation:none}.tap{opacity:.85}}
 /* admin */
-body.admmode #snav a:not([data-v=admin]):not([data-v=settings]),body.admmode #snav .sep:not([data-adm]),body.admmode #bnav a:not([data-v=admin]):not([data-v=settings]),body.admmode #bnav a.rp{display:none!important}
+#snav .asub.on{font-weight:700;color:var(--softi)}
+body.admmode #snav a:not([data-v=admin]):not([data-v=settings]):not(.asub),body.admmode #snav .sep:not([data-adm]),body.admmode #bnav a:not([data-v=admin]):not([data-v=settings]),body.admmode #bnav a.rp{display:none!important}
 body.admmode .bnav{grid-template-columns:repeat(2,1fr)!important}
 .adm-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .adm-k .stat b{font-size:28px}
@@ -442,11 +443,11 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 <div class="stat"><b id="aToday">0</b><span>Reported today</span></div>
 <div class="stat"><b id="aRate">0%</b><span>Resolution rate</span></div>
 </div>
-<h2 style="font-size:20px;margin:4px 0 8px">Issues by status</h2>
+<h2 id="aStatusH" style="font-size:20px;margin:4px 0 8px">Issues by status</h2>
 <div class="adm-k" id="aStatus"></div>
-<h2 style="font-size:20px;margin:4px 0 8px">Issues by type</h2>
+<h2 id="aTypesH" style="font-size:20px;margin:4px 0 8px">Issues by type</h2>
 <div class="adm-k" id="aTypes"></div>
-<div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 style="font-size:20px">Problem hotspots: areas with the most issues</h2><div class="seg" id="hsMode" role="group" aria-label="Count"><button data-v="open" aria-pressed="true">Open now</button><button data-v="all" aria-pressed="false">All time</button></div></div>
+<div class="card" id="aAreas" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 style="font-size:20px">Problem hotspots: areas with the most issues</h2><div class="seg" id="hsMode" role="group" aria-label="Count"><button data-v="open" aria-pressed="true">Open now</button><button data-v="all" aria-pressed="false">All time</button></div></div>
 <p class="note" style="margin-top:0">Ranked by number of reports. Click an area to see its reports. The busiest block in each area is shown.</p>
 <div class="scroll"><table class="adm" style="min-width:760px"><thead><tr><th>#</th><th>Area</th><th style="width:34%">Issues</th><th>Overdue</th><th>Busiest block</th><th>Top problem</th></tr></thead><tbody id="hsBody"></tbody></table></div></div>
 <div class="tabs" role="tablist" id="aTabs"><button role="tab" data-t="reports" aria-selected="true">All reports</button><button role="tab" data-t="overdue" aria-selected="false">Overdue</button><button role="tab" data-t="dups" aria-selected="false">Duplicates <span class="badge" id="dupBadge" style="background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;font-size:12px" hidden></span></button><button role="tab" data-t="juris" aria-selected="false">Jurisdictions</button><button role="tab" data-t="users" aria-selected="false" hidden>Users</button><button role="tab" data-t="log" aria-selected="false" hidden>Activity log</button><button role="tab" data-t="db" aria-selected="false" hidden>Database</button></div>
@@ -514,6 +515,9 @@ function applySet(){const r=document.documentElement;r.dataset.skin=S.skin;r.sty
 /* static chrome */
 $("snav").innerHTML=NAV.map(n=>Array.isArray(n)?`<a class="nv" href="#${n[0]}" data-v="${n[0]}">${ico(n[0])}<span>${n[1]}</span>${n[0]==="alerts"?'<span class="badge" id="badge" hidden></span>':""}</a>`:`<div class="sep" ${n==="Backend"?'data-adm="1"':""}>${n}</div>`).join("");
 document.querySelector('#snav a[data-v=admin]').dataset.adm="1";
+/* admin side menu: jump to each part of the issues dashboard */
+document.querySelector('#snav a[data-v=admin]').insertAdjacentHTML("afterend",[["top","Overview"],["aStatusH","Issues by status"],["aTypesH","Issues by type"],["aAreas","Issues by area"],["t:reports","All reports + search"],["t:overdue","Overdue"],["t:dups","Duplicates"],["t:juris","Officers by area"]].map(([k,n])=>`<a class="nv asub" href="#admin" data-adm="1" data-sub="${k}" style="padding-left:44px;font-size:.92em">${n}</a>`).join(""));
+$("snav").addEventListener("click",e=>{const a=e.target.closest("[data-sub]");if(!a)return;e.preventDefault();if(location.hash!=="#admin")location.hash="#admin";const k=a.dataset.sub;setTimeout(()=>{if(k==="top")return scrollTo({top:0,behavior:"smooth"});if(k.startsWith("t:")){document.querySelector(`#aTabs [data-t="${k.slice(2)}"]`)?.click();$("aTabs").scrollIntoView({behavior:"smooth",block:"start"});return}$(k)?.scrollIntoView({behavior:"smooth",block:"start"})},80);document.querySelectorAll("#snav .asub").forEach(x=>x.classList.toggle("on",x===a))});
 $("bnav").innerHTML=[["home","Home"],["feed","Issues"],["report","Report"],["alerts","Alerts"],["mine","Me"],["admin","Dashboard"],["settings","Settings"]].map(([k,n])=>`<a href="#${k}" data-v="${k}" class="${k==="report"?"rp":""}"><span class="ic">${ico(k)}</span>${n}</a>`).join("");
 $("quick").innerHTML=[["report","Report pothole","pothole","pothole"],["report","Garbage pile-up","trash","trash"],["report","Dark streetlight","light","light"],["report","Water leak","water","water"],["map","Area map","map"],["mine","My reports","mine"],["leaders","Leaderboard","leaders"],["help","Help & FAQ","help"]].map(([h,t,i,c])=>`<a class="qa" href="#${h}" ${c?`data-cat="${c}"`:""}><span class="ic">${ico(i)}</span>${t}</a>`).join("");
 $("fCat").innerHTML+=CATS.map(c=>`<option>${esc(c[0])}</option>`).join("");

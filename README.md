@@ -7,7 +7,7 @@
 
 ## Features
 
-- **Sign in with Google**: no separate password; separate citizen and admin sign-in.
+- **Sign in with email or Google**: citizens use email + password (with password reset) or Google; admins sign in with their Google account.
 - **3-step report**: category → description with optional photo or short video → location and area.
 - **Accurate location**: the app reads GPS for about 3 seconds and keeps the most accurate reading. A spoken tip in the user's language (English or Kannada) explains this first.
 - **Automatic routing**: each category maps to the right department.
@@ -43,7 +43,7 @@ To remove it, long-press the icon and choose **Uninstall** (Android) or **Remove
 | Part | Used |
 |---|---|
 | Front end | One HTML file with plain JavaScript and CSS (no framework) |
-| Login | Firebase Authentication (Google) |
+| Login | Firebase Authentication (email + password, Google) |
 | Database | Cloud Firestore (asia-south1, Mumbai) |
 | Hosting | Firebase Hosting |
 | Offline / install | Service worker + web app manifest |

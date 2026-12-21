@@ -23,7 +23,11 @@
         else if (!/popup-closed|cancelled-popup/.test(e.code || "")) throw e;
       }
     },
-    async signOut() { const m = await ready; await m.au.signOut(m.auth); }
+    async signOut() { const m = await ready; await m.au.signOut(m.auth); },
+    /* email + password */
+    async emailIn(email, pw) { const m = await ready; await m.au.signInWithEmailAndPassword(m.auth, email, pw); },
+    async emailUp(email, pw, name) { const m = await ready; const c = await m.au.createUserWithEmailAndPassword(m.auth, email, pw); if (name) { try { await m.au.updateProfile(c.user, { displayName: name }); } catch (e) {} } },
+    async emailReset(email) { const m = await ready; await m.au.sendPasswordResetEmail(m.auth, email); }
   };
 
   /* Defined at once, so the app knows a cloud backend exists; each call waits for Firebase. */

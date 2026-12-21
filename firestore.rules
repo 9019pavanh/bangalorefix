@@ -1,6 +1,6 @@
 rules_version = '2';
 // Who can do what in the BangaloreFix database.
-//  - Everyone must be signed in with Google to read or write.
+//  - Everyone must be signed in (email or Google) to read or write. Only verified Google emails listed as admins get admin rights.
 //  - Citizens can file reports as themselves, upvote and comment. They cannot change status or delete.
 //  - Admins (emails listed in the "admins" collection) can do everything.
 service cloud.firestore {

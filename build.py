@@ -49,7 +49,7 @@ rep("Video upload isn't available for your account here. Please add a photo inst
     "Video upload isn't switched on for this site yet. Please add a photo instead.")
 
 rep(">No password needed. Your name appears on reports you file, unless you choose anonymous.<",
-    ">Sign in with Google, then type the name to show on your reports. You can still report anonymously.<")
+    ">Sign in with your email (or Google), then type the name to show on your reports. You can still report anonymously.<")
 
 # wording and links
 rep('"Live claude.ai cloud database"', '"Live Firebase Firestore database"')

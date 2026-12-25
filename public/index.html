@@ -613,7 +613,7 @@ const emptyBox=t=>`<div class="empty">${ico("empty")}${t}</div>`;
 
 function filtered(){
  const q=$("q").value.trim().toLowerCase(),cat=$("fCat").value,sort=$("fSort").value,pr={high:0,med:1,low:2};
- let l=issues.filter(i=>(!cat||i.cat===cat)&&(!stFilter||i.status===stFilter||feedMode==="board")&&(!q||[i.title,i.loc,i.ward,i.desc,i.cat,i.name].join(" ").toLowerCase().includes(q)));
+ let l=issues.filter(i=>(!cat||i.cat===cat)&&(!stFilter||i.status===stFilter||feedMode==="board")&&(!q||[i.title,i.loc,i.ward,i.desc,i.cat,who(i)].join(" ").toLowerCase().includes(q)));
  return l.sort(sort==="new"?(a,b)=>b.created-a.created:sort==="pri"?(a,b)=>pr[a.pri]-pr[b.pri]||b.created-a.created:sort==="talk"?(a,b)=>(b.comments||[]).length-(a.comments||[]).length:(a,b)=>(b.votes||[]).length-(a.votes||[]).length||b.created-a.created);
 }
 function renderFeed(){
@@ -730,6 +730,7 @@ const offLabel=i=>{const o=offOf(i);return o&&o.name?o.name+" ("+(o.role||"Offic
 const placeLabel=i=>[i.div,i.ward].filter(Boolean).join(", ");
 function fillDiv(sel,area,all){const d=DIVS[area]||[];sel.innerHTML=(all?'<option value="">All divisions</option>':'<option value="">Choose block (or not sure)</option>')+d.map(x=>`<option>${esc(x)}</option>`).join("");sel.disabled=!d.length&&!all}
 function rRoute(){const o=offOf({ward:$("rWard").value,div:$("rDiv").value});$("rRoute").innerHTML=o&&o.name?`Goes to <b>${esc(o.name)}</b>, ${esc(o.role||"Officer")} for ${esc(placeLabel({ward:$("rWard").value,div:$("rDiv").value}))}`:`Goes to the officer for ${esc(placeLabel({ward:$("rWard").value,div:$("rDiv").value})||"this area")}`}
+function myArea(){if([...WARDS,"Other"].includes(S.area))$("rWard").value=S.area;lmChips();areaChanged()}
 function areaChanged(){fillDiv($("rDiv"),$("rWard").value,false);rRoute()}
 $("rDiv").addEventListener("change",rRoute);
 async function saveOff(key,o){OFF={...OFF,[key]:o};if(db){try{await db.doc("officers/"+key).set(o)}catch(e){toast("Could not save officer: "+(e.message||"error"))}}else ls.set("cf-off",OFF);renderAll()}
@@ -785,7 +786,7 @@ window.__sim=simCheck;
 $("rTitle").addEventListener("input",()=>{clearTimeout(simT);simT=setTimeout(simCheck,250)});
 $("simBox").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(!b)return;e.stopPropagation();const id=b.closest("[data-id]").dataset.id,it=issues.find(x=>x.id===id);if(!it)return;
  if(b.dataset.sim==="view"){location.hash="issue-"+id;return}
- const c=clone(it);c.votes=[...new Set([...(c.votes||[]),me])];put(c);$("rep").reset();$("simBox").innerHTML="";rCat="";pickCat("");setStep(1);toast("Upvoted. Thanks for not duplicating!");location.hash="issue-"+id},true);
+ const c=clone(it);c.votes=[...new Set([...(c.votes||[]),me])];put(c);$("rep").reset();myArea();$("simBox").innerHTML="";rCat="";pickCat("");setStep(1);toast("Upvoted. Thanks for not duplicating!");location.hash="issue-"+id},true);
 
 /* report wizard */
 function pickCat(c){rCat=c;if($("simBox")&&$("rTitle").value)setTimeout(()=>window.__sim&&window.__sim());document.querySelectorAll("#cats .cat").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c))}
@@ -818,11 +819,11 @@ $("rep").addEventListener("submit",e=>{
  const hit=!dupOk&&issues.filter(i=>i.status!=="resolved"&&isDup(probe,i)).sort((a,b)=>(b.votes||[]).length-(a.votes||[]).length)[0];
  if(hit){$("dlgBody").innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Already reported?</h2><p class="note" style="margin-top:0">A similar ${esc(hit.cat.split(" /")[0].toLowerCase())} report already exists in ${esc(hit.ward||"this area")}:</p><div class="rowi"><span class="av">${ico(CIC[hit.cat])}</span><span class="tx"><b>${esc(hit.title)}</b><span class="meta">${esc(hit.loc)} · ${SN[hit.status]} · ▲ ${(hit.votes||[]).length}</span></span></div><p>Upvoting it gets the problem fixed faster than a new report.</p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="dupNew">Report anyway</button><button class="btn" id="dupUp">Upvote existing</button></div>`;$("dlg").showModal();
   $("dupNew").onclick=()=>{$("dlg").close();dupOk=true;$("rep").requestSubmit()};
-  $("dupUp").onclick=()=>{$("dlg").close();const c=clone(hit);c.votes=[...new Set([...(c.votes||[]),me])];const extra=$("rDesc").value.trim();if(extra)c.comments=[...(c.comments||[]),{by:me,name:S.name||"Citizen",text:extra,at:Date.now()}];put(c);e.target.reset();rGeo=null;rPhotoData="";$("pv").hidden=true;rCat="";pickCat("");setStep(1);toast("Upvoted the existing report");location.hash="issue-"+hit.id};return}
+  $("dupUp").onclick=()=>{$("dlg").close();const c=clone(hit);c.votes=[...new Set([...(c.votes||[]),me])];const extra=$("rDesc").value.trim();if(extra)c.comments=[...(c.comments||[]),{by:me,name:S.name||"Citizen",text:extra,at:Date.now()}];put(c);e.target.reset();myArea();rGeo=null;rPhotoData="";$("pv").hidden=true;rCat="";pickCat("");setStep(1);toast("Upvoted the existing report");location.hash="issue-"+hit.id};return}
  dupOk=false;
  const name=$("rName").value.trim();if(name&&!S.name){S.name=name;save();$("sName").value=name}
- const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:$("rTitle").value.trim(),cat:rCat,pri:rPri,loc:$("rLoc").value.trim(),ward:$("rWard").value,div:$("rDiv").value,desc:$("rDesc").value.trim(),photo:rPhotoData,video:rVid,geo:rGeo,status:"reported",created:Date.now(),hist:{},votes:[me],comments:[],by:me,name:name||S.name||"Citizen",anon:$("rAnon").checked};
- put(it);e.target.reset();rGeo=null;$("gpsMsg").textContent="";lmChips();areaChanged();rPhotoData="";$("pv").hidden=true;rVid=null;$("vv").hidden=true;$("vv").removeAttribute("src");$("vMsg").textContent="Choose a photo and/or a short video (up to 60 seconds, 30 MB), or drop them here";rCat="";pickCat("");rPri="med";[...$("pri").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="med"));setStep(1);
+ const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:$("rTitle").value.trim(),cat:rCat,pri:rPri,loc:$("rLoc").value.trim(),ward:$("rWard").value,div:$("rDiv").value,desc:$("rDesc").value.trim(),photo:rPhotoData,video:rVid,geo:rGeo,status:"reported",created:Date.now(),hist:{},votes:[me],comments:[],by:me,name:$("rAnon").checked?"":name||S.name||"Citizen",anon:$("rAnon").checked};
+ put(it);e.target.reset();rGeo=null;$("gpsMsg").textContent="";myArea();rPhotoData="";$("pv").hidden=true;rVid=null;$("vv").hidden=true;$("vv").removeAttribute("src");$("vMsg").textContent="Choose a photo and/or a short video (up to 60 seconds, 30 MB), or drop them here";rCat="";pickCat("");rPri="med";[...$("pri").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="med"));setStep(1);
  {const o=offOf(it);toast("Thanks! Sent to "+DEPT[it.cat]+(o&&o.name?" · "+o.name:"")+".")}location.hash="issue-"+it.id;
 });
 
@@ -839,7 +840,7 @@ $("schemaRows").innerHTML=FIELDS.map(f=>`<tr><td><code>${f[0]}</code></td><td>${
 function setStatus(c,st){c.hist=c.hist||{};const ni=ST.findIndex(s=>s[0]===st);ST.forEach(([k],n)=>{if(n>ni)delete c.hist[k];else if(n>0&&!c.hist[k])c.hist[k]=Date.now()});c.status=st;return c}
 function adminRows(){
  const q=$("aq").value.trim().toLowerCase(),ct=$("aCat").value,st=$("aSt").value,ar=$("aArea").value,dv=$("aDiv").value,dp=$("aDept").value,pr=$("aPri").value;
- return issues.filter(i=>(aTab!=="overdue"||isOd(i))&&(!st||i.status===st)&&(!ct||i.cat===ct)&&(!ar||(i.ward||"Other")===ar)&&(!dv||(i.div||"")===dv)&&(!dp||DEPT[i.cat]===dp)&&(!pr||i.pri===pr)&&(!q||[i.id,i.title,i.loc,i.ward,i.name,i.cat,DEPT[i.cat]].join(" ").toLowerCase().includes(q))).sort((a,b)=>(isOd(b)-isOd(a))||b.created-a.created);
+ return issues.filter(i=>(aTab!=="overdue"||isOd(i))&&(!st||i.status===st)&&(!ct||i.cat===ct)&&(!ar||(i.ward||"Other")===ar)&&(!dv||(i.div||"")===dv)&&(!dp||DEPT[i.cat]===dp)&&(!pr||i.pri===pr)&&(!q||[i.id,i.title,i.loc,i.ward,who(i),i.cat,DEPT[i.cat]].join(" ").toLowerCase().includes(q))).sort((a,b)=>(isOd(b)-isOd(a))||b.created-a.created);
 }
 function renderAdmin(){
  const tot=issues.length,res=issues.filter(i=>i.status==="resolved").length,t0=new Date();t0.setHours(0,0,0,0);
@@ -939,7 +940,7 @@ $("lgName").value=S.name;if(S.area)$("lgArea").value=S.area;
 const lgTab=a=>{$("tCit").setAttribute("aria-selected",!a);$("tAdm").setAttribute("aria-selected",a);$("pCit").hidden=a;$("pAdm").hidden=!a};
 $("tCit").onclick=()=>lgTab(false);$("tAdm").onclick=()=>lgTab(true);
 $("pCit").addEventListener("submit",e=>{e.preventDefault();const n=$("lgName").value.trim();if(!n){$("lgErr").textContent="Please enter your name.";$("lgName").focus();return}
- S.role="citizen";S.name=n;S.area=$("lgArea").value;save();$("sName").value=n;$("rName").value="";if(WARDS.includes(S.area))$("rWard").value=S.area;lmChips();areaChanged();showAdm();toast("Welcome, "+n);location.hash="home";route()});
+ S.role="citizen";S.name=n;S.area=$("lgArea").value;save();$("sName").value=n;$("rName").value="";myArea();showAdm();toast("Welcome, "+n);location.hash="home";route()});
 $("adGo").onclick=()=>{if(!canAdmin)return;S.role="admin";save();showAdm();toast("Signed in as admin");location.hash="admin";route()};
 const logout=()=>{S.role="";save();showAdm();lgTab(false);location.hash="login";route()};
 $("logout").onclick=logout;$("logout2").onclick=logout;
@@ -970,7 +971,7 @@ function route(){let h=location.hash.slice(1)||"home",id="";if(h.startsWith("iss
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 
 /* boot */
-applySet();issues=ls.get("cf-issues",[]);renderAll();route();setLang(LANG);
+applySet();myArea();issues=ls.get("cf-issues",[]);renderAll();route();setLang(LANG);
 $("mode").textContent="Connecting to the shared database…";
 const off=()=>{$("mode").textContent="Offline mode: reports are saved on this device only."};
 const timer=setTimeout(()=>{if(!db)off()},10000);
